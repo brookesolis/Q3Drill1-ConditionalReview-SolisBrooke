@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Age Classifier</title>
+
+    <style>
+        body {
+            background-color: #e6f2ff;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding-top: 60px;
+        }
+
+        .container {
+            background-color: white;
+            width: 300px;
+            margin: auto;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        input, button {
+            margin-top: 10px;
+            padding: 8px;
+            width: 90%;
+        }
+
+        #result {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Age Classifier</h2>
+    <input type="number" id="ageInput" placeholder="Enter your age">
+    <button onclick="classifyAge()">Check Age Group</button>
+    <p id="result"></p>
+</div>
+
+<script>
+function classifyAge() {
+    let age = document.getElementById("ageInput").value;
+    let message = "";
+
+    if (age < 13) {
+        message = "You are a Child.";
+    } else if (age < 20) {
+        message = "You are a Teenager.";
+    } else {
+        message = "You are an Adult.";
+    }
+
+    document.getElementById("result").innerText = message;
+}
+</script>
+
+</body>
+</html>
+
